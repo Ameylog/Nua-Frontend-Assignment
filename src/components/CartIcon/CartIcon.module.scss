@@ -1,0 +1,149 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.wrapper {
+  position: relative;
+}
+
+.cartBtn {
+  @include btn-reset;
+  @include focus-ring;
+  position: relative;
+  color: $color-text;
+  padding: $space-2;
+  border-radius: $radius-md;
+  transition: $transition-fast;
+
+  &:hover { color: $color-primary; }
+}
+
+.badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: $color-accent;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: $radius-full;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 $space-1;
+  line-height: 1;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + $space-3);
+  right: 0;
+  width: 340px;
+  background: $color-bg-card;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-lg;
+  z-index: 100;
+  overflow: hidden;
+
+  @include mobile {
+    width: 90vw;
+    right: -$space-4;
+  }
+}
+
+.dropHeader {
+  @include flex-between;
+  padding: $space-4 $space-5;
+  border-bottom: 1px solid $color-border;
+}
+
+.dropTitle {
+  font-family: $font-display;
+  font-size: $text-base;
+  font-weight: 600;
+}
+
+.closeBtn {
+  @include btn-reset;
+  font-size: $text-base;
+  color: $color-text-muted;
+  padding: $space-1;
+  &:hover { color: $color-text; }
+}
+
+.emptyMsg {
+  padding: $space-8;
+  text-align: center;
+  color: $color-text-muted;
+  font-size: $text-sm;
+}
+
+.cartList {
+  list-style: none;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: $space-4 $space-5;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.cartItem {
+  display: flex;
+  gap: $space-3;
+  align-items: flex-start;
+}
+
+.itemImg {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  background: $color-surface;
+  border-radius: $radius-md;
+  padding: $space-1;
+  flex-shrink: 0;
+}
+
+.itemInfo { flex: 1; min-width: 0; }
+
+.itemTitle {
+  font-size: $text-sm;
+  font-weight: 500;
+  color: $color-text;
+  @include truncate;
+  margin-bottom: $space-1;
+}
+
+.itemVariant {
+  font-size: $text-xs;
+  color: $color-text-muted;
+  margin-bottom: $space-1;
+}
+
+.itemPrice {
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $color-primary;
+}
+
+.total {
+  @include flex-between;
+  padding: $space-4 $space-5;
+  border-top: 1px solid $color-border;
+  font-size: $text-base;
+  background: $color-surface;
+
+  strong {
+    font-family: $font-display;
+    font-size: $text-lg;
+    color: $color-primary;
+  }
+}

@@ -1,0 +1,210 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.section {
+  margin-top: $space-16;
+  border-top: 1px solid $color-border;
+  padding-top: $space-8;
+}
+
+// ── Tab navigation ───────────────────────────────────
+.tabNav {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid $color-border;
+  margin-bottom: $space-8;
+  overflow-x: auto;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+.tab {
+  @include btn-reset;
+  @include focus-ring;
+  padding: $space-4 $space-6;
+  font-size: $text-sm;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $color-text-muted;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  white-space: nowrap;
+  transition: $transition-fast;
+
+  &:hover { color: $color-text; }
+
+  &.activeTab {
+    color: $color-primary;
+    border-bottom-color: $color-primary;
+  }
+}
+
+// ── Panels ───────────────────────────────────────────
+.panels { position: relative; }
+
+.panel {
+  display: none;
+  animation: fadeIn 0.25s ease;
+
+  &.activePanel { display: block; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+// ── Description panel ────────────────────────────────
+.descText {
+  font-size: $text-base;
+  color: $color-text;
+  line-height: 1.8;
+  max-width: 760px;
+  margin-bottom: $space-6;
+}
+
+.featureList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  max-width: 500px;
+
+  li {
+    font-size: $text-sm;
+    color: $color-text-muted;
+    display: flex;
+    align-items: flex-start;
+    gap: $space-2;
+    line-height: 1.6;
+  }
+}
+
+// ── Specs panel ──────────────────────────────────────
+.specsTable {
+  width: 100%;
+  max-width: 600px;
+  border-collapse: collapse;
+
+  tr {
+    border-bottom: 1px solid $color-border;
+
+    &:last-child { border-bottom: none; }
+    &:nth-child(even) td, &:nth-child(even) th {
+      background: $color-surface;
+    }
+  }
+}
+
+.specKey {
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $color-text-muted;
+  text-align: left;
+  padding: $space-3 $space-4;
+  width: 40%;
+  vertical-align: top;
+}
+
+.specVal {
+  font-size: $text-sm;
+  color: $color-text;
+  padding: $space-3 $space-4;
+}
+
+// ── Reviews panel ────────────────────────────────────
+.reviewSummary {
+  display: flex;
+  align-items: center;
+  gap: $space-5;
+  background: $color-surface;
+  padding: $space-6;
+  border-radius: $radius-lg;
+  margin-bottom: $space-8;
+  max-width: 400px;
+}
+
+.ratingBig {
+  font-family: $font-display;
+  font-size: $text-4xl;
+  font-weight: 700;
+  color: $color-text;
+  line-height: 1;
+}
+
+.reviewStars {
+  display: flex;
+  gap: 1px;
+  margin-bottom: $space-1;
+}
+
+.starOn  { color: $color-star; }
+.starOff { color: $color-border; }
+
+.ratingBase {
+  font-size: $text-xs;
+  color: $color-text-muted;
+  margin-top: $space-1;
+}
+
+.reviewCards {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+.reviewCard {
+  background: $color-bg-card;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  padding: $space-6;
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.reviewHeader {
+  @include flex-between;
+  align-items: flex-start;
+  gap: $space-4;
+}
+
+.reviewTitle {
+  font-family: $font-body;
+  font-size: $text-base;
+  font-weight: 600;
+  color: $color-text;
+  margin-top: $space-1;
+}
+
+.reviewMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: $space-1;
+  flex-shrink: 0;
+}
+
+.reviewAuthor {
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $color-text;
+}
+
+.verifiedBadge {
+  font-size: $text-xs;
+  color: $color-success;
+  font-weight: 600;
+}
+
+.reviewBody {
+  font-size: $text-sm;
+  color: $color-text-muted;
+  line-height: 1.7;
+}
+
+.reviewDate {
+  font-size: $text-xs;
+  color: $color-text-light;
+}

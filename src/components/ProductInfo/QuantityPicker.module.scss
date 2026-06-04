@@ -1,0 +1,66 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+}
+
+.label {
+  font-size: $text-sm;
+  font-weight: 500;
+  color: $color-text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  min-width: 28px;
+}
+
+.picker {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid $color-border;
+  border-radius: $radius-md;
+  overflow: hidden;
+  background: $color-bg-card;
+}
+
+.btn {
+  @include btn-reset;
+  @include focus-ring;
+  width: 40px;
+  height: 40px;
+  font-size: $text-lg;
+  color: $color-text;
+  transition: $transition-fast;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover:not(:disabled) {
+    background: $color-surface;
+    color: $color-primary;
+  }
+
+  &:disabled {
+    color: $color-sold-out;
+    cursor: not-allowed;
+  }
+}
+
+.value {
+  min-width: 44px;
+  text-align: center;
+  font-size: $text-base;
+  font-weight: 600;
+  color: $color-text;
+  border-left: 1.5px solid $color-border;
+  border-right: 1.5px solid $color-border;
+  padding: 0 $space-2;
+  line-height: 40px;
+}
+
+.stockNote {
+  font-size: $text-xs;
+  color: $color-text-muted;
+}

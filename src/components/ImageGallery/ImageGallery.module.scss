@@ -1,0 +1,137 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  position: sticky;
+  top: $space-6;
+  align-self: flex-start;
+}
+
+// ── Main image ───────────────────────────────────────
+.mainImage {
+  position: relative;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  cursor: crosshair;
+  box-shadow: $shadow-sm;
+
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: $space-8;
+    transition: transform 0.15s ease;
+    transform-origin: var(--zoom-x, 50%) var(--zoom-y, 50%);
+    will-change: transform;
+  }
+
+  &.zoomed img {
+    transform: scale(2);
+  }
+}
+
+.zoomHint {
+  position: absolute;
+  bottom: $space-3;
+  right: $space-3;
+  background: rgba($color-text, 0.6);
+  color: #fff;
+  font-size: $text-xs;
+  font-family: $font-body;
+  padding: $space-1 $space-2;
+  border-radius: $radius-sm;
+  letter-spacing: 0.03em;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.2s;
+
+  .zoomed & {
+    opacity: 0;
+  }
+
+  @include mobile {
+    display: none;
+  }
+}
+
+// ── Thumbnails ───────────────────────────────────────
+.thumbnails {
+  display: flex;
+  gap: $space-3;
+
+  @include mobile {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+    padding-bottom: $space-2;
+  }
+}
+
+.thumb {
+  @include btn-reset;
+  @include focus-ring;
+  flex-shrink: 0;
+  width: 80px;
+  height: 80px;
+  border-radius: $radius-md;
+  overflow: hidden;
+  background: $color-bg-card;
+  border: 2px solid transparent;
+  transition: $transition-fast;
+  scroll-snap-align: start;
+
+  @include mobile {
+    width: 72px;
+    height: 72px;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: $space-2;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover {
+    border-color: $color-accent;
+    img { transform: scale(1.05); }
+  }
+
+  &.active {
+    border-color: $color-primary;
+    box-shadow: 0 0 0 1px $color-primary;
+  }
+}
+
+// ── Dots (mobile only) ───────────────────────────────
+.dots {
+  display: none;
+  justify-content: center;
+  gap: $space-2;
+
+  @include mobile {
+    display: flex;
+  }
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: $radius-full;
+  background: $color-border;
+  transition: $transition-fast;
+
+  &.activeDot {
+    background: $color-primary;
+    width: 18px;
+  }
+}

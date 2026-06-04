@@ -1,0 +1,63 @@
+// ── Colors ──────────────────────────────────────────
+$color-bg:           #f7f4ef;
+$color-bg-card:      #ffffff;
+$color-surface:      #ede9e3;
+$color-border:       #d8d2c8;
+$color-text:         #1a1814;
+$color-text-muted:   #7a7268;
+$color-text-light:   #a8a09a;
+$color-primary:      #1a3a2a;
+$color-primary-hover:#142e21;
+$color-accent:       #c8a96e;
+$color-accent-hover: #b8954f;
+$color-sale:         #c0392b;
+$color-low-stock:    #d4890a;
+$color-sold-out:     #c0bab3;
+$color-success:      #27ae60;
+$color-error:        #c0392b;
+$color-star:         #e8a020;
+
+// ── Typography ──────────────────────────────────────
+$font-display: 'Playfair Display', Georgia, serif;
+$font-body:    'DM Sans', sans-serif;
+
+$text-xs:   0.75rem;
+$text-sm:   0.875rem;
+$text-base: 1rem;
+$text-md:   1.125rem;
+$text-lg:   1.25rem;
+$text-xl:   1.5rem;
+$text-2xl:  2rem;
+$text-3xl:  2.5rem;
+$text-4xl:  3rem;
+
+// ── Spacing ─────────────────────────────────────────
+$space-1:  4px;
+$space-2:  8px;
+$space-3:  12px;
+$space-4:  16px;
+$space-5:  20px;
+$space-6:  24px;
+$space-8:  32px;
+$space-10: 40px;
+$space-12: 48px;
+$space-16: 64px;
+
+// ── Breakpoints ─────────────────────────────────────
+$bp-mobile: 767px;
+$bp-tablet: 1024px;
+
+// ── Effects ─────────────────────────────────────────
+$radius-sm:  4px;
+$radius-md:  8px;
+$radius-lg:  12px;
+$radius-xl:  16px;
+$radius-full: 9999px;
+
+$shadow-sm:  0 1px 3px rgba(26,24,20,0.08);
+$shadow-md:  0 4px 16px rgba(26,24,20,0.12);
+$shadow-lg:  0 8px 32px rgba(26,24,20,0.16);
+
+$transition-fast:   all 0.15s ease;
+$transition-base:   all 0.25s ease;
+$transition-slow:   all 0.4s ease;

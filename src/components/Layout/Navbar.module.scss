@@ -1,0 +1,54 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba($color-bg, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid $color-border;
+}
+
+.inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: $space-4 $space-8;
+  @include flex-between;
+
+  @include mobile { padding: $space-4 $space-4; }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  text-decoration: none;
+}
+
+.logoMark { font-size: $text-xl; }
+
+.logoText {
+  font-family: $font-display;
+  font-size: $text-lg;
+  font-weight: 700;
+  color: $color-primary;
+}
+
+.nav {
+  display: flex;
+  gap: $space-6;
+
+  @include mobile { display: none; }
+}
+
+.navLink {
+  font-size: $text-sm;
+  font-weight: 500;
+  color: $color-text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: $transition-fast;
+
+  &:hover { color: $color-primary; }
+}

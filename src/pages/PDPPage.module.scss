@@ -1,0 +1,156 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.page {
+  min-height: 100vh;
+  padding-bottom: $space-16;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: $space-8;
+
+  @include mobile { padding: $space-4; }
+}
+
+// ── Breadcrumb ───────────────────────────────────────
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  font-size: $text-xs;
+  color: $color-text-muted;
+  margin-bottom: $space-6;
+  flex-wrap: wrap;
+
+  a {
+    text-transform: capitalize;
+    transition: $transition-fast;
+    &:hover { color: $color-primary; }
+  }
+
+  span:last-child { color: $color-text; font-weight: 500; }
+}
+
+// ── PDP Grid ─────────────────────────────────────────
+.pdpGrid {
+  display: grid;
+  grid-template-columns: 55% 1fr;
+  gap: $space-12;
+  align-items: flex-start;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: $space-8;
+  }
+
+  @include tablet {
+    grid-template-columns: 1fr 1fr;
+    gap: $space-8;
+  }
+}
+
+// ── Skeleton ─────────────────────────────────────────
+.skeleton {
+  display: grid;
+  grid-template-columns: 55% 1fr;
+  gap: $space-12;
+  align-items: flex-start;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: $space-6;
+  }
+}
+
+.skeletonRight {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  padding-top: $space-4;
+}
+
+.skeletonBox {
+  background: linear-gradient(90deg, $color-surface 25%, $color-border 50%, $color-surface 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: $radius-md;
+}
+
+.skeletonImage {
+  aspect-ratio: 1/1;
+  border-radius: $radius-lg;
+}
+
+.skeletonLine {
+  height: 20px;
+  border-radius: $radius-sm;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+// ── Error ─────────────────────────────────────────────
+.errorState {
+  display: flex;
+  justify-content: center;
+  padding-top: $space-16;
+}
+
+.errorBox {
+  text-align: center;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-4;
+}
+
+.errorIcon { font-size: 48px; }
+
+.errorTitle {
+  font-family: $font-display;
+  font-size: $text-2xl;
+  color: $color-text;
+}
+
+.errorMsg {
+  font-size: $text-base;
+  color: $color-text-muted;
+}
+
+.errorLink {
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $color-primary;
+  text-decoration: underline;
+}
+
+// ── Product navigation ───────────────────────────────
+.productNav {
+  margin-top: $space-12;
+  padding-top: $space-6;
+  border-top: 1px solid $color-border;
+  display: flex;
+  justify-content: space-between;
+  gap: $space-4;
+}
+
+.navBtn {
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $color-primary;
+  text-decoration: none;
+  padding: $space-3 $space-5;
+  border: 1.5px solid $color-primary;
+  border-radius: $radius-md;
+  transition: $transition-fast;
+ 
+  &:hover {
+    background: $color-primary;
+    color: #fff;
+  }
+}

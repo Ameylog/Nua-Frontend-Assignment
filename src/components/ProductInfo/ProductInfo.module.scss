@@ -1,0 +1,196 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.header { display: flex; flex-direction: column; gap: $space-2; }
+
+.brand {
+  font-size: $text-sm;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+   color: $color-text-muted;
+}
+
+.title {
+  font-family: $font-display;
+  font-size: $text-2xl;
+  font-weight: 700;
+  color: $color-text;
+  line-height: 1.2;
+
+  @include mobile { font-size: $text-xl; }
+}
+
+// ── Stars ────────────────────────────────────────────
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  margin-bottom: -$space-4;
+}
+
+.starFilled { color: $color-star; font-size: $text-base; }
+.starEmpty  { color: $color-border; font-size: $text-base; }
+
+.ratingText {
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $color-text-muted;
+  margin-left: $space-2;
+}
+
+.reviewCount {
+  font-size: $text-sm;
+  color: $color-text-muted;
+  margin-top: -$space-4;
+}
+
+// ── Price ────────────────────────────────────────────
+.price {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  flex-wrap: wrap;
+}
+
+.originalPrice {
+  font-size: $text-lg;
+  color: $color-text-muted;
+  text-decoration: line-through;
+}
+
+.currentPrice {
+  font-family: $font-display;
+  font-size: $text-2xl;
+  font-weight: 700;
+  color: $color-text;
+}
+
+.salePrice { color: $color-sale; }
+
+.saleBadge {
+  background: $color-sale;
+  color: #fff;
+  font-size: $text-xs;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: $space-1 $space-3;
+  border-radius: $radius-sm;
+}
+
+// ── Divider ──────────────────────────────────────────
+.divider {
+  border: none;
+  border-top: 1px solid $color-border;
+}
+
+// ── Low stock ────────────────────────────────────────
+.lowStockWarning {
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $color-low-stock;
+  background: rgba($color-low-stock, 0.08);
+  padding: $space-2 $space-3;
+  border-radius: $radius-md;
+  border-left: 3px solid $color-low-stock;
+}
+
+// ── Add to cart button ───────────────────────────────
+.addToCartBtn {
+  @include focus-ring;
+  width: 100%;
+  height: 56px;
+  border: none;
+  border-radius: $radius-md;
+  background: $color-primary;
+  color: #fff;
+  font-family: $font-body;
+  font-size: $text-base;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: $transition-base;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0);
+    transition: background 0.2s;
+  }
+
+  &:hover:not(:disabled)::after { background: rgba(255,255,255,0.08); }
+
+  &:disabled {
+    background: $color-sold-out;
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+
+  &.success {
+    background: $color-success;
+    cursor: default;
+  }
+
+  &.error { background: $color-error; }
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  border-radius: $radius-full;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.errorMsg {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  font-size: $text-sm;
+  color: $color-error;
+  background: rgba($color-error, 0.08);
+  padding: $space-3;
+  border-radius: $radius-md;
+  border-left: 3px solid $color-error;
+}
+
+.retryBtn {
+  @include btn-reset;
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $color-error;
+  text-decoration: underline;
+  margin-left: auto;
+}
+
+.delivery {
+  font-size: $text-sm;
+  color: $color-text-muted;
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+
+  strong { color: $color-success; }
+}
+
+.shortDesc {
+  font-size: $text-sm;
+  color: $color-text-muted;
+  line-height: 1.7;
+}
