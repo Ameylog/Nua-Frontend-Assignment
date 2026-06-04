@@ -2,12 +2,15 @@
 
 A production-quality PDP (Product Detail Page) for a premium outdoor gear store, built as a frontend assignment.
 
+##Deploy Link
+https://nua-frontend-assignment.vercel.app/product/1
+
 ## Stack
-- **React 18** with hooks (no class components)
+- **React 19** with hooks (no class components)
 - **TypeScript**
 - **SCSS Modules** (no Tailwind, no CSS-in-JS)
 - **Vite** as the build tool
-- **React Router v6** for URL state
+- **React Router v7** for URL state
 - **Context API + useReducer** for global cart state
 
 ## Setup
@@ -103,7 +106,7 @@ See [DECISIONS.md](./DECISIONS.md) for detailed justification of:
 - No authentication or checkout flow (out of scope)
 
 ## Live URL
-> Add your Vercel/Netlify URL here after deploying
+https://nua-frontend-assignment.vercel.app/product/1
 
 ## Lighthouse
 See `/docs/lighthouse.png` for the audit screenshot.
