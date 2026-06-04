@@ -2,8 +2,8 @@
 
 A production-quality PDP (Product Detail Page) for a premium outdoor gear store, built as a frontend assignment.
 
-##Deploy Link
-https://nua-frontend-assignment.vercel.app/product/1
+## Live URL
+nua-frontend-assignment.vercel.app
 
 ## Stack
 - **React 19** with hooks (no class components)
@@ -105,8 +105,6 @@ See [DECISIONS.md](./DECISIONS.md) for detailed justification of:
 - Reviews are static (no API for reviews in FakeStoreAPI)
 - No authentication or checkout flow (out of scope)
 
-## Live URL
-https://nua-frontend-assignment.vercel.app/product/1
 
 ## Lighthouse
 See `/docs/lighthouse.png` for the audit screenshot.
