@@ -3,7 +3,7 @@
 A production-quality PDP (Product Detail Page) for a premium outdoor gear store, built as a frontend assignment.
 
 ## Live URL
-nua-frontend-assignment.vercel.app
+[nua-frontend-assignment.vercel.app](https://nua-frontend-assignment.vercel.app/)
 
 ## Stack
 - **React 19** with hooks (no class components)
